@@ -1,0 +1,68 @@
+{
+  "name": "educonnect",
+  "version": "1.0.0",
+  "description": "A comprehensive educational platform connecting students, educators, and administrators in Bangladesh's education system.",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Starting EduConnect...' && npm run start:backend",
+    "start:frontend": "cd frontend && npm run dev",
+    "start:backend": "cd backend && npm run dev",
+    "start:admin": "cd admin && npm run dev",
+    "start:all": "concurrently \"npm run start:backend\" \"npm run start:frontend\" \"npm run start:admin\"",
+    "build": "npm run build:frontend && npm run build:backend && npm run build:admin",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "echo 'Backend build complete'",
+    "build:admin": "cd admin && npm run build",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../admin && npm install",
+    "test": "npm run test:backend",
+    "test:frontend": "cd frontend && npm test",
+    "test:backend": "cd backend && npm test",
+    "test:admin": "cd admin && npm test",
+    "lint": "npm run lint:frontend && npm run lint:backend && npm run lint:admin",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:backend": "cd backend && npx eslint .",
+    "lint:admin": "cd admin && npm run lint",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "clean": "rm -rf node_modules frontend/node_modules backend/node_modules admin/node_modules",
+    "reset": "npm run clean && npm run install:all"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mhzobaer26/Edu-Connect.git"
+  },
+  "keywords": [
+    "education",
+    "connectivity",
+    "web application",
+    "mern stack",
+    "react",
+    "node.js",
+    "mongodb",
+    "express",
+    "bangladesh education",
+    "student portal",
+    "admin dashboard",
+    "admission system",
+    "result management",
+    "textbook distribution",
+    "monorepo"
+  ],
+  "author": "Zobaer Ahmed <mhzobaer26@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mhzobaer26/Edu-Connect/issues"
+  },
+  "homepage": "https://github.com/mhzobaer26/Edu-Connect#readme",
+  "engines": {
+    "node": ">=12.0.0",
+    "npm": ">=6.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "live-server": "^1.2.1"
+  }
+}

@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:6.0
+    container_name: educonnect-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: educonnect_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - educonnect-network
+
+  # Backend Server
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: educonnect-backend
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: mongodb://root:password@mongodb:27017/educonnect_db?authSource=admin
+      PORT: 5001
+      CLIENT_URL: http://localhost:3000
+      ADMIN_URL: http://localhost:3001
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mongodb
+    volumes:
+      - ../backend/uploads:/app/uploads
+      - ../backend/logs:/app/logs
+    networks:
+      - educonnect-network
+
+  # Frontend Client (User Website)
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: educonnect-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: http://localhost:5001/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - educonnect-network
+
+  # Admin Panel
+  admin:
+    build:
+      context: ../admin
+      dockerfile: Dockerfile
+    container_name: educonnect-admin
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: http://localhost:5001/api/v1
+    ports:
+      - "3001:3001"
+    depends_on:
+      - backend
+    networks:
+      - educonnect-network
+
+  # Redis (Optional - for caching)
+  redis:
+    image: redis:7-alpine
+    container_name: educonnect-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - educonnect-network
+
+volumes:
+  mongodb_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  educonnect-network:
+    driver: bridge

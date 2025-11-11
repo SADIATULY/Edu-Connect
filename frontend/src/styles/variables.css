@@ -1,0 +1,19 @@
+:root {
+    --primary-color: #4CAF50; /* Main brand color */
+    --secondary-color: #FF9800; /* Secondary color for accents */
+    --background-color: #F5F5F5; /* Light background color */
+    --text-color: #333333; /* Main text color */
+    --heading-color: #212121; /* Heading text color */
+    --link-color: #1E88E5; /* Link color */
+    --border-color: #E0E0E0; /* Border color for elements */
+    --button-color: #4CAF50; /* Button background color */
+    --button-hover-color: #388E3C; /* Button hover color */
+    --input-background-color: #FFFFFF; /* Input field background color */
+    --input-border-color: #BDBDBD; /* Input field border color */
+    --input-focus-border-color: #4CAF50; /* Input field focus border color */
+    --footer-background-color: #333333; /* Footer background color */
+    --footer-text-color: #FFFFFF; /* Footer text color */
+    --modal-background-color: rgba(0, 0, 0, 0.7); /* Modal background color */
+    --modal-content-background-color: #FFFFFF; /* Modal content background color */
+    --shadow-color: rgba(0, 0, 0, 0.1); /* Shadow color for elements */
+}
